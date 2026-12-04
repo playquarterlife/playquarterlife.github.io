@@ -7,7 +7,9 @@
 <meta name="description" content="A pixel-art mobile game for the days you feel like you did nothing. Check off real-life quests, earn credits, and furnish a room that shows the effort you actually put in.">
 <meta property="og:title" content="Quarterlife">
 <meta property="og:description" content="Do real things. Build a cozy room. Join the waitlist for the game on iPhone and Android.">
-<meta property="og:image" content="img/room-night.png">
+<meta property="og:image" content="https://playquarterlife.github.io/img/room-night.png">
+<meta property="og:url" content="https://playquarterlife.github.io/">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="img/favicon.png">
 <style>
   /* ============ SETUP: two settings to fill in ============ */
@@ -86,12 +88,29 @@
   .bits li:nth-child(3)::before { background: var(--brass); }
   .bits li:nth-child(4)::before { background: var(--rose); }
   .bits li:nth-child(5)::before { background: var(--sage-deep); }
+  .bits li:nth-child(6)::before { background: var(--terra-dark); }
 
   .community { background: var(--plum); color: var(--cream); text-align: center; }
   .community .sub { color: var(--cream-2); margin-left: auto; margin-right: auto; }
   .discord { background: var(--sage); color: var(--ink); }
   .discord:hover { background: #c1d5b3; }
   .community .signup { margin: 34px auto 0; text-align: left; }
+
+  /* New: beta badge, what's new */
+  .badge { display: inline-block; background: var(--brass); color: var(--ink); border: 3px solid var(--ink); padding: 4px 12px; font-size: 16px; margin-bottom: 16px; box-shadow: 3px 3px 0 #17131c; transform: none; }
+  .new { background: #fffaf0; }
+  .new-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px; }
+  .card { border: 3px solid var(--ink); border-radius: 6px; overflow: hidden; background: var(--cream); box-shadow: 5px 5px 0 var(--cream-2); display: flex; flex-direction: column; }
+  .card .shot { background: var(--plum); aspect-ratio: 9 / 16; overflow: hidden; }
+  .card .shot img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; image-rendering: pixelated; }
+  .card .txt { padding: 12px 14px 16px; }
+  .card h3 { font-family: "Tiny5", monospace; font-weight: normal; font-size: 21px; margin: 0 0 6px; line-height: 1.1; }
+  .card p { margin: 0; font-size: 15px; }
+  .tag { font-family: "Tiny5", monospace; font-size: 13px; color: var(--terra-dark); }
+  .tiktok { background: var(--rose); color: var(--cream); margin-left: 10px; }
+  .tiktok:hover { background: var(--rose-deep); }
+  @media (max-width: 980px) { .new-grid { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 620px) { .new-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; } .card h3 { font-size: 18px; } .card p { font-size: 14px; } .tiktok { margin: 12px 0 0; } }
 
   footer { background: #17131c; color: var(--mid); font-size: 14px; padding: 26px 0; }
   footer .wrap { display: flex; gap: 18px; flex-wrap: wrap; justify-content: space-between; align-items: center; }
@@ -113,18 +132,19 @@
   <div class="wrap">
     <div>
       <div class="brand"><img class="px" src="img/icon-256.png" alt=""><span class="pixel">Quarterlife</span></div>
+      <div class="badge pixel">beta open on iPhone</div>
       <h1>Do real things.<br><em>Build a cozy room.</em></h1>
       <p class="lede">A pixel-art mobile game for the days you feel like you did nothing. Check off small real-life quests, earn credits, and furnish a little room that shows the effort you actually put in.</p>
       <p class="slogan pixel">not a quarterlife crisis</p>
       <form class="signup js-signup" method="post" action="">
-        <label class="title pixel" for="email-top">Get on the waitlist</label>
+        <label class="title pixel" for="email-top">Play the beta or get the launch email</label>
         <div class="row">
           <input id="email-top" type="email" name="email_address" placeholder="you@example.com" required autocomplete="email">
           <button class="go" type="submit">Join</button>
         </div>
-        <label class="check"><input type="checkbox" name="fields[beta]" value="yes"> Invite me to test early builds</label>
+        <label class="check"><input type="checkbox" name="fields[beta]" value="yes" checked> Send me the beta invite (iPhone, through TestFlight). Testers get limited-edition furniture.</label>
         <fieldset class="platform"><legend>My phone is</legend><label><input type="radio" name="fields[platform]" value="iphone"> iPhone</label><label><input type="radio" name="fields[platform]" value="android"> Android</label></fieldset>
-        <p class="fine">One email when it launches, plus the odd dev update. Unsubscribe anytime. Your email is never sold or shared.</p>
+        <p class="fine">The beta invite if you ticked it, one email at launch, and the odd dev update. Unsubscribe anytime. Your email is never sold or shared.</p>
         <p class="setup-note">Sign-ups aren't switched on yet: this page still needs its Kit form link.</p>
       </form>
     </div>
@@ -135,7 +155,7 @@
 <section>
   <div class="wrap">
     <h2>How it works</h2>
-    <p class="sub">You pick a focus, the notebook hands you real goals, and everything you finish turns into something you can see.</p>
+    <p class="sub">Take a quick quiz to pick one of six focuses, the notebook hands you real goals, and everything you finish turns into something you can see.</p>
     <div class="steps">
       <article class="step">
         <div class="shot"><img src="img/notebook.png" alt="The quest notebook, open to today's daily and weekly quests." loading="lazy"></div>
@@ -153,6 +173,26 @@
   </div>
 </section>
 
+<section class="new">
+  <div class="wrap">
+    <span class="tag">updated december 2026</span>
+    <h2>What's new</h2>
+    <p class="sub">The game grows every week. Here's what's landed in the beta lately.</p>
+    <div class="new-grid">
+      <article class="card"><div class="shot"><img src="img/new-house.png" alt="The whole house zoomed out: a studio in the middle with a kitchen, bedroom, den and bathroom joined by little hallways." loading="lazy"></div>
+        <div class="txt"><h3>Your home grows</h3><p>Find doors, place them on a wall, and a new room opens up. Zoom out to see the whole house.</p></div></article>
+      <article class="card"><div class="shot"><img src="img/new-focus-candle.png" alt="Focus mode: a candle burning down over the room, with 15:32 left on the timer." loading="lazy"></div>
+        <div class="txt"><h3>Focus by candlelight</h3><p>Set a timer and light the candle. It burns down while you work, and every minute earns credits.</p></div></article>
+      <article class="card"><div class="shot"><img src="img/new-thrift.png" alt="The second-hand shop: worn furniture finds waiting in little nooks, each with a tag." loading="lazy"></div>
+        <div class="txt"><h3>Thrift and restore</h3><p>Pick a worn find from the second-hand shop and bring it back to life one quest at a time.</p></div></article>
+      <article class="card"><div class="shot"><img src="img/new-focuses.png" alt="The notebook's focus page listing six focuses: activity, create, social, explore, tend and wonder." loading="lazy"></div>
+        <div class="txt"><h3>Six focuses</h3><p>Activity, create, social, explore, tend and wonder. Each has its own quests and its own furniture set. Switch any time.</p></div></article>
+      <article class="card"><div class="shot"><img src="img/new-stickers.png" alt="The sticker book's index of furniture sets, each with a sticker and how many pieces you've found." loading="lazy"></div>
+        <div class="txt"><h3>A sticker book</h3><p>Every piece you find becomes a sticker. Fill the sheets, and hunt for shiny rare finishes.</p></div></article>
+    </div>
+  </div>
+</section>
+
 <section class="day-night">
   <div class="wrap">
     <div class="dn">
@@ -162,6 +202,7 @@
         <h2>A room that keeps time with you</h2>
         <ul class="bits">
           <li>Light follows the real time of day, and lamps and candles really light up the room.</li>
+          <li>Rooms that join up into a whole house, each with its own wallpaper and floor.</li>
           <li>A cat who lives there, hops on your furniture and knocks things off tables.</li>
           <li>Collect every piece as a sticker, and hunt for rare finishes.</li>
           <li>Thrift-store finds you restore back to their original beauty.</li>
@@ -177,7 +218,7 @@
     <img class="px" src="img/notebook-mini.png" alt="" width="76" height="84" style="width:76px;height:84px;margin-bottom:14px">
     <h2>Help shape it</h2>
     <p class="sub">Quarterlife is being made by one person! Come say hi, see what's new, and tell me what you'd change.</p>
-    <a class="btn discord js-discord" href="#" rel="noopener">Join the Discord</a>
+    <a class="btn discord js-discord" href="#" rel="noopener">Join the Discord</a><a class="btn tiktok" href="https://www.tiktok.com/@playquarterlife" target="_blank" rel="noopener">Follow on TikTok</a>
     <form class="signup js-signup" method="post" action="">
       <label class="title pixel" for="email-bottom">Or just get the launch email</label>
       <div class="row">
@@ -194,7 +235,7 @@
 
 <footer>
   <div class="wrap">
-    <span>© 2026 Quarterlife. Coming to iPhone and Android.</span>
+    <span>© 2026 Quarterlife. Beta open on iPhone; App Store and Android coming.</span>
     <span><a href="https://www.instagram.com/playquarterlife" rel="noopener">Instagram</a> · <a href="https://www.tiktok.com/@playquarterlife" rel="noopener">TikTok</a><span class="js-discord-wrap"> · <a class="js-discord" href="#" rel="noopener">Discord</a></span></span>
   </div>
 </footer>
